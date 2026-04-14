@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Year in Circle — Would be Student Mitr · Krish</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#F8FBFF;
+  --bg2:#EEF6FF;
+  --bg3:#E6F0FA;
+
+  --clay:#E07A5F;
+  --clay-l:#F6D1C4;
+  --clay-ll:#FFF1EC;
+
+  --sage:#5FA8A0;
+  --sage-l:#DFF5F2;
+
+  --rose:#D16D82;
+  --rose-l:#FCE8EE;
+
+  --gold:#D9B44A;
+  --gold-l:#FFF3CC;
+
+  --ink:#1E2A38;
+  --body:#3A4A5A;
+  --muted:#7A8A9A;
+
+  --border:rgba(0,0,0,0.05);
+}
+
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',sans-serif;background:var(--bg);color:var(--body);line-height:1.7;overflow-x:hidden}
+
+h1{font-size:clamp(2.5rem,6vw,5rem);font-weight:300;letter-spacing:-0.02em;line-height:1.1;color:var(--ink)}
+h2{font-size:clamp(1.7rem,3.5vw,2.8rem);font-weight:300;letter-spacing:-0.01em;line-height:1.2;color:var(--ink)}
+h3{font-size:1.2rem;font-weight:400;color:var(--ink)}
+p{font-size:1rem;color:var(--body)}
+em{font-style:italic}
+
+.overline{font-size:0.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.section{min-height:100vh;padding:8rem 2rem;display:flex;flex-direction:column;justify-content:center;position:relative}
+.container{max-width:780px;margin:0 auto;width:100%}
+.container-wide{max-width:1100px;margin:0 auto;width:100%}
+
+/* PROGRESS */
+#progress{position:fixed;top:0;left:0;height:2px;background:var(--clay);z-index:1000;transition:width .1s;width:0}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 2.5rem;display:flex;align-items:center;justify-content:space-between;background:rgba(253,250,245,0.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nav-logo{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.nav-links{display:flex;gap:1.8rem;list-style:none}
+.nav-links a{font-size:.75rem;text-decoration:none;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--clay)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(196,113,74,.07) 0%,transparent 60%),radial-gradient(ellipse at 20% 80%,rgba(123,158,135,.05) 0%,transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(196,117,133,.05) 0%,transparent 50%)}
+.hero-content{position:relative;z-index:1;max-width:800px}
+.hero-eyebrow{display:inline-block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--clay);margin-bottom:2rem;padding:.4rem 1.1rem;border:1px solid rgba(196,113,74,.3);border-radius:100px}
+.hero h1{margin-bottom:1.5rem}
+.hero h1 em{font-style:italic;color:var(--clay);font-weight:300}
+.hero-sub{font-size:1.1rem;color:var(--muted);max-width:500px;margin:0 auto 3rem;line-height:1.8}
+.scroll-cta{display:inline-flex;align-items:center;gap:.6rem;font-size:.8rem;text-decoration:none;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;transition:color .2s;animation:floatY 3s ease-in-out infinite}
+.scroll-cta:hover{color:var(--clay)}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.scroll-arrow{width:16px;height:16px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-top:-4px}
+
+/* PHASE HEADER */
+.phase-header{margin-bottom:4rem}
+.phase-number{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+.phase-header h2{margin-bottom:.8rem}
+.phase-header > p{color:var(--muted);max-width:520px;font-size:.95rem}
+
+/* PHASE 1 — BEFORE */
+.float-names-wrap{position:relative;height:360px;margin:3rem 0;user-select:none}
+.fname{position:absolute;font-size:.85rem;padding:.45rem .95rem;border-radius:100px;border:1px solid var(--border);background:white;color:var(--muted);cursor:default;transition:all .25s}
+.fname:hover{border-color:var(--clay);color:var(--clay);transform:scale(1.07);z-index:10}
+.fname .ftip{display:none;position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);background:var(--ink);color:white;font-size:.78rem;padding:.55rem .9rem;border-radius:8px;white-space:nowrap;line-height:1.5;font-style:italic;pointer-events:none}
+.fname .ftip::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--ink)}
+.fname:hover .ftip{display:block}
+
+.big-stat{text-align:center;margin:2.5rem 0}
+.big-n{font-size:4.5rem;font-weight:200;color:var(--clay);display:block;line-height:1;margin-bottom:.3rem}
+.big-l{font-size:.78rem;text-transform:uppercase;letter-spacing:.15em;color:var(--muted)}
+
+.mitr-intro{background:white;border-left:2px solid var(--clay-l);border-radius:0 10px 10px 0;padding:1.5rem 1.5rem 1.5rem 1.75rem;margin:3rem 0}
+.mitr-intro p{font-size:.95rem;color:var(--muted);font-style:italic;line-height:1.9}
+.mitr-intro strong{color:var(--ink);font-weight:500;font-style:normal}
+
+/* PHASE 2 — FIRST MEETING */
+.flip-hint{font-size:.8rem;color:var(--muted);text-align:center;margin-bottom:1rem}
+.flip-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:1.5rem 0}
+.flip-card{perspective:1000px;height:160px;cursor:pointer}
+.flip-card-inner{width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d;position:relative}
+.flip-card.flipped .flip-card-inner{transform:rotateY(180deg)}
+.flip-card-front,.flip-card-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:1.15rem;display:flex;flex-direction:column;justify-content:space-between}
+.flip-card-front{background:white;border:1px solid var(--border)}
+.flip-card-back{background:var(--ink);color:white;transform:rotateY(180deg)}
+.flip-card-front .says{font-size:.88rem;color:var(--body);font-style:italic;line-height:1.5}
+.flip-card-back .thinks{font-size:.83rem;line-height:1.6;font-style:italic;opacity:.88}
+.fcard-name{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.flip-card-back .fcard-name{color:rgba(255,255,255,.4)}
+.fcard-hint{font-size:.68rem;color:var(--muted)}
+.flip-card-back .fcard-hint{color:rgba(255,255,255,.3)}
+
+/* CHAT */
+.chat-wrap{background:white;border:1px solid var(--border);border-radius:16px;overflow:hidden;margin:3rem 0;max-width:520px}
+.chat-header{padding:.9rem 1.2rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.75rem;background:var(--bg)}
+.chat-av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:500;flex-shrink:0}
+.chat-title{font-size:.88rem;font-weight:500;color:var(--ink)}
+.chat-sub{font-size:.72rem;color:var(--muted)}
+.chat-tabs{display:flex;border-bottom:1px solid var(--border);background:var(--bg)}
+.ctab{padding:.55rem .9rem;font-size:.75rem;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;transition:all .2s;font-family:inherit;background:none;border-top:none;border-left:none;border-right:none}
+.ctab.active{color:var(--clay);border-bottom-color:var(--clay)}
+.chat-body{padding:.9rem;display:flex;flex-direction:column;gap:.5rem;max-height:300px;overflow-y:auto}
+.msg{max-width:78%;padding:.55rem .85rem;border-radius:11px;font-size:.85rem;line-height:1.55}
+.msg-them{background:var(--bg2);color:var(--body);align-self:flex-start;border-bottom-left-radius:3px;animation:msgIn .28s ease}
+.msg-us{background:var(--clay);color:white;align-self:flex-end;border-bottom-right-radius:3px;animation:msgIn .28s ease}
+@keyframes msgIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.msg-sender{font-size:.68rem;color:var(--muted);margin-bottom:2px;padding-left:.25rem}
+.chat-time{font-size:.66rem;color:var(--muted);text-align:center;margin:.25rem 0}
+
+/* PHASE 3 — SETTLING */
+.trust-meter{margin:3rem 0}
+.trust-track{background:var(--bg2);border-radius:100px;height:5px;position:relative;overflow:visible;margin:1.5rem 0}
+.trust-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--clay-l),var(--clay));transition:width 1.4s cubic-bezier(.4,0,.2,1);position:relative}
+.trust-fill::after{content:attr(data-label);position:absolute;right:0;top:-28px;font-size:.72rem;color:var(--clay);white-space:nowrap;font-weight:500}
+.trust-ticks{display:flex;justify-content:space-between;margin-top:.6rem}
+.trust-tick{font-size:.68rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;text-align:center;flex:1}
+
+.moments-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:2rem 0}
+.moment-card{background:white;border:1px solid var(--border);border-radius:12px;padding:1.2rem;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.moment-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--clay);transform:scaleY(0);transform-origin:top;transition:transform .25s}
+.moment-card:hover::before{transform:scaleY(1)}
+.moment-card:hover{transform:translateX(4px);border-color:rgba(196,113,74,.25)}
+.moment-type{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--clay);margin-bottom:.45rem}
+.moment-card h4{font-size:.92rem;font-weight:500;color:var(--ink);margin-bottom:.35rem}
+.moment-card p{font-size:.82rem;color:var(--muted);line-height:1.55}
+
+.mitr-note{background:white;border-radius:12px;padding:1.5rem;border:1px solid var(--border);margin:3rem 0}
+.mitr-note p{font-size:.9rem;color:var(--muted);line-height:1.9}
+.mitr-note em{color:var(--body);font-style:italic}
+
+/* PHASE 4 — MITR (dark) */
+.dark-section{background:var(--ink)}
+.dark-section .phase-number{color:rgba(255,255,255,.35)}
+.dark-section h2{color:white}
+.dark-section > .container > .phase-header > p{color:rgba(255,255,255,.55)}
+
+.work-list{margin:3rem 0}
+.work-item{display:flex;align-items:flex-start;gap:1.25rem;padding:1.4rem 0;border-bottom:1px solid rgba(255,255,255,.07);opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.work-item.vis{opacity:1;transform:translateY(0)}
+.work-icon{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem}
+.work-title{font-size:.9rem;font-weight:500;color:white;margin-bottom:.3rem}
+.work-desc{font-size:.83rem;color:rgba(255,255,255,.5);line-height:1.65}
+
+.scenario-box{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:2rem;margin:3rem 0}
+.scenario-label{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:1rem}
+.scenario-text{font-size:.98rem;color:rgba(255,255,255,.85);line-height:1.8;font-style:italic;margin-bottom:1.5rem}
+.choice-list{display:flex;flex-direction:column;gap:.7rem}
+.choice-btn{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:.9rem 1.15rem;color:rgba(255,255,255,.75);font-size:.88rem;text-align:left;cursor:pointer;transition:all .2s;font-family:inherit;line-height:1.5}
+.choice-btn:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22);color:white}
+.choice-btn.sel-good{background:rgba(123,158,135,.18);border-color:rgba(123,158,135,.45);color:#a8d4b8}
+.choice-btn.sel-ok{background:rgba(196,164,85,.15);border-color:rgba(196,164,85,.4);color:#d4c278}
+.choice-btn.sel-miss{background:rgba(196,117,133,.12);border-color:rgba(196,117,133,.35);color:#d4a0b0}
+.outcome{margin-top:1.2rem;padding:1rem 1.2rem;background:rgba(255,255,255,.04);border-radius:10px;font-size:.88rem;line-height:1.7;color:rgba(255,255,255,.65);font-style:italic;display:none}
+.outcome.show{display:block;animation:fadeUp .35s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
+/* PHASE 5 — CRACKS */
+.rose-section{background:var(--rose-l)}
+.vulnerability-card{background:white;border-radius:14px;padding:2rem;margin:2.5rem 0;border-left:3px solid var(--rose)}
+.vq{font-size:1rem;font-style:italic;color:var(--body);line-height:1.85;margin-bottom:.9rem}
+.vr{font-size:.83rem;color:var(--muted);line-height:1.65}
+
+.share-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin:2rem 0}
+.share-card{padding:1.2rem;background:white;border-radius:10px;text-align:center}
+.share-big{font-size:1.5rem;font-weight:200;margin-bottom:.3rem}
+.share-sub{font-size:.75rem;color:var(--muted)}
+
+/* CIRCLE MAP */
+.circle-section{background:var(--bg);padding:6rem 2rem}
+.circle-controls{display:flex;justify-content:center;gap:.5rem;margin:2rem 0;flex-wrap:wrap}
+.cir-btn{padding:.45rem 1.1rem;border:1px solid var(--border);border-radius:100px;background:white;font-size:.78rem;cursor:pointer;color:var(--muted);transition:all .2s;font-family:inherit}
+.cir-btn.active{background:var(--clay);border-color:var(--clay);color:white}
+#circleCanvas{display:block;margin:0 auto;max-width:100%}
+#circleCaption{text-align:center;font-size:.8rem;color:var(--muted);margin-top:1rem}
+
+/* TIMELINE */
+.timeline-section{background:var(--bg2);overflow:hidden}
+.timeline-scroll{display:flex;overflow-x:auto;padding:2.5rem 2rem 3rem;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:0}
+.timeline-scroll::-webkit-scrollbar{display:none}
+.tl-item{min-width:250px;padding:0 2rem 0 0;position:relative;flex-shrink:0}
+.tl-item::after{content:'';position:absolute;top:17px;left:32px;right:0;height:1px;background:var(--border)}
+.tl-dot{width:34px;height:34px;border-radius:50%;background:white;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.85rem;margin-bottom:1.4rem;position:relative;z-index:1;transition:all .2s;cursor:default;flex-shrink:0}
+.tl-item:hover .tl-dot{border-color:var(--clay);background:var(--clay-ll)}
+.tl-date{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.4rem}
+.tl-title{font-size:.9rem;font-weight:500;color:var(--ink);margin-bottom:.35rem}
+.tl-desc{font-size:.8rem;color:var(--muted);line-height:1.6}
+
+/* HEATMAP */
+.heatmap-section{background:var(--bg);padding:6rem 2rem}
+.hm-grid{display:grid;grid-template-columns:110px repeat(5,1fr);gap:3px;margin:2rem 0;font-size:.76rem}
+.hm-h{color:var(--muted);padding:.4rem;text-align:center;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em}
+.hm-n{color:var(--body);padding:.4rem;display:flex;align-items:center;font-size:.8rem}
+.hm-cell{border-radius:6px;padding:.55rem .3rem;text-align:center;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;font-size:.72rem;line-height:1.3;min-height:42px}
+.hm-cell:hover{transform:scale(1.1);z-index:5;position:relative;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.hm-1{background:#F8EDE5;color:#7A4028}
+.hm-2{background:#EFCDB8;color:#6A3018}
+.hm-3{background:#D4A880;color:#4E2808}
+.hm-4{background:var(--gold);color:white}
+.hm-5{background:var(--clay);color:white}
+
+/* END SECTION */
+.end-section{background:var(--bg);text-align:center;padding:8rem 2rem}
+.big-quote{max-width:660px;margin:3rem auto;font-size:clamp(1.1rem,2.5vw,1.6rem);line-height:1.8;font-weight:300;color:var(--ink);font-style:italic}
+.big-quote em{color:var(--clay);font-style:normal}
+.final-note{margin-top:4rem;padding-top:3rem;border-top:1px solid var(--border);max-width:500px;margin-left:auto;margin-right:auto}
+.final-note p{font-size:.88rem;color:var(--muted);line-height:1.9}
+.final-note em{color:var(--body)}
+
+/* ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.fade-up.vis{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+/* RESPONSIVE */
+@media(max-width:640px){
+  .flip-cards,.moments-grid,.share-grid{grid-template-columns:1fr}
+  nav .nav-links{display:none}
+  .hm-grid{grid-template-columns:72px repeat(5,1fr);font-size:.68rem}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav>
+  <span class="nav-logo">Circle of Care · The First Friends</span>
+  <ul class="nav-links">
+    <li><a href="#before">Before</a></li>
+    <li><a href="#firstmeet">First Meet</a></li>
+    <li><a href="#settling">Settling</a></li>
+    <li><a href="#mitr">The Mitr</a></li>
+    <li><a href="#circle">Circle Map</a></li>
+    <li><a href="#end">End of Year</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">Would be Student Mitr · Krish Pundhir</span>
+    <h1>A Year in<br><em>Our Circle.</em></h1>
+    <p class="hero-sub">
+      What begins as 14~15 strangers in a group chat can — slowly, imperfectly, beautifully — become the people who know you best. Like in my case😊.
+      This is that story.
+    </p>
+    <a href="#before" class="scroll-cta">
+      Begin the journey
+      <span class="scroll-arrow"></span>
+    </a>
+  </div>
+</section>
+
+<!-- PHASE 1: BEFORE ARRIVAL -->
+<section class="section" id="before" style="background:var(--bg)">
+  <div class="container">
+    <div class="phase-header fade-up">
+      <p class="phase-number">Phase 01 — Before Arrival</p>
+      <h2>Before you arrive,<br>you are already wondering.</h2>
+      <p>Fourteen-fifteen people received a message this week. None of them have met. Each is asking the same unspoken question.</p>
+    </div>
+
+    <div class="big-stat fade-up d1">
+      <span class="big-n">14~15</span>
+      <span class="big-l">people · one circle · zero shared memories yet</span>
+    </div>
+
+    <p class="fade-up d2" style="text-align:center;color:var(--muted);font-size:.82rem;margin-bottom:1rem">
+      ↓ Hover over any name to hear what they're quietly thinking
+    </p>
+
+    <div class="float-names-wrap fade-up d2" id="floatNames"></div>
+
+    <div class="mitr-intro fade-up d3">
+      <p>Then, a message arrives. It's from their Student Mitr. <strong>Krish.</strong><br>
+      "Hey everyone 👋 I'm Krish, your Mitr this year. Excited to meet all of you. No pressure at all, but if you want to share where you're joining from, drop it below."</p>
+    </div>
+    <p class="fade-up d4" style="font-size:.85rem;color:var(--muted)">
+      Nobody types immediately. Then one person does. Then another. The silence, finally, breaks.
+    </p>
+  </div>
+</section>
+
+<!-- PHASE 2: FIRST MEETING -->
+<section class="section" id="firstmeet" style="background:var(--bg2)">
+  <div class="container">
+    <div class="phase-header fade-up">
+      <p class="phase-number">Phase 02 — First Meeting</p>
+      <h2>Everyone performing<br>a version of okay.</h2>
+      <p>What you say and what you feel are two completely different things. Click each card to look inside.</p>
+    </div>
+
+    <p class="flip-hint fade-up">Click any card — see what they're really thinking →</p>
+    <div class="flip-cards fade-up d1" id="flipCards"></div>
+
+    <div class="fade-up d2" style="margin:3rem 0">
+      <p class="overline" style="margin-bottom:.9rem">The group chat, evolving over time</p>
+      <div class="chat-wrap">
+        <div class="chat-header">
+          <div class="chat-av" style="background:var(--clay-l);color:var(--clay)">◉</div>
+          <div>
+            <p class="chat-title">Circle of Care — AU '25</p>
+            <p class="chat-sub">14 members · Krish (Mitr)</p>
+          </div>
+        </div>
+        <div style="display:flex;border-bottom:1px solid var(--border);background:var(--bg)">
+          <button class="ctab active" onclick="switchChat(0,this)">Week 1</button>
+          <button class="ctab" onclick="switchChat(1,this)">Month 2</button>
+          <button class="ctab" onclick="switchChat(2,this)">Month 5</button>
+          <button class="ctab" onclick="switchChat(3,this)">End of Year</button>
+        </div>
+        <div class="chat-body" id="chatBody"></div>
+      </div>
+    </div>
+
+    <div class="fade-up d3">
+      <p style="font-style:italic;color:var(--muted);font-size:.93rem;line-height:1.85;border-left:2px solid var(--clay-l);padding-left:1.2rem">
+        That evening, Krish notices Priya left the group meetup early. He texts her privately — not about anything specific. Just: <em style="color:var(--body)">"Hope the first week isn't too much. I'm around if you ever want to talk."</em>
+      </p>
+      <p style="font-size:.8rem;color:var(--muted);margin-top:.75rem">She doesn't reply. But she screenshots it. (Usually what happens with me🥲)</p>
+    </div>
+  </div>
+</section>
+
+<!-- PHASE 3: SETTLING IN -->
+<section class="section" id="settling" style="background:var(--sage-l)">
+  <div class="container">
+    <div class="phase-header fade-up">
+      <p class="phase-number">Phase 03 — Settling In</p>
+      <h2>Slowly, the walls<br>breaks. Slightly.</h2>
+      <p>Trust isn't declared. It arrives quietly, carried by small moments that nobody marks as important.</p>
+    </div>
+
+    <div class="trust-meter fade-up d1" id="trustMeter">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem">
+        <span style="font-size:.83rem;color:var(--muted)">Group trust level</span>
+        <span style="font-size:.83rem;font-weight:500;color:var(--clay)" id="trustLabel">Polite strangers</span>
+      </div>
+      <div class="trust-track">
+        <div class="trust-fill" id="trustFill" style="width:12%;"></div>
+      </div>
+      <div class="trust-ticks">
+        <span class="trust-tick">Wk 1</span>
+        <span class="trust-tick">Mo 2</span>
+        <span class="trust-tick">Mo 4</span>
+        <span class="trust-tick">Mo 6</span>
+        <span class="trust-tick">Mo 9</span>
+      </div>
+    </div>
+
+    <div class="moments-grid fade-up d2">
+      <div class="moment-card">
+        <p class="moment-type">Small act</p>
+        <h4>The shared notes</h4>
+        <p>Mihir shares his lecture notes with Riya without being asked. She'd missed class — nobody announced it. He just noticed.</p>
+      </div>
+      <div class="moment-card">
+        <p class="moment-type">Turning point</p>
+        <h4>The midnight message</h4>
+        <p>Tanvi texts at 11pm: "Is it normal to not understand anything in Calc?" Three people respond within minutes. They'd all been feeling it alone.</p>
+      </div>
+      <div class="moment-card">
+        <p class="moment-type">The Mitr's move</p>
+        <h4>No-agenda Meet</h4>
+        <p>Krish suggests a casual meet. No icebreakers. No structure. Just people sitting together badly discussing their first month.</p>
+      </div>
+      <div class="moment-card">
+        <p class="moment-type">Invisible shift</p>
+        <h4>First names, not group names</h4>
+        <p>At some point, people stop saying "the group" and start saying "our group." Nobody marks the moment it happens.</p>
+      </div>
+    </div>
+
+    <div class="mitr-note fade-up d3">
+      <p class="overline" style="margin-bottom:.7rem">The Mitr's invisible ledger</p>
+      <p>
+        Krish tracks none of this formally. But he knows that <em>Kabir seems bright but hasn't spoken in two sessions</em>,
+        that <em>Priya prefers to process alone before she can discuss</em>,
+        and that <em>Tanvi takes care of everyone but forgets to take care of herself.</em>
+        This is not a report. This is what it means to pay attention.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- PHASE 4: THE MITR -->
+<section class="section dark-section" id="mitr">
+  <div class="container">
+    <div class="phase-header fade-up">
+      <p class="phase-number">Phase 04 — The Real Work</p>
+      <h2>Unseen.<br>Unglamorous.</h2>
+      <p style="color:rgba(255,255,255,.5)">Being a Mitr is not about having answers. It's about creating enough safety that others can find their own.</p>
+    </div>
+
+    <div class="work-list" id="workList">
+      <div class="work-item">
+        <div class="work-icon">○</div>
+        <div>
+          <p class="work-title">Holding space without fixing</p>
+          <p class="work-desc">When Rohan breaks down about feeling academically behind, Krish resists every urge to say "you'll be fine." He listens instead. The silence costs him something. It's supposed to.</p>
+        </div>
+      </div>
+      <div class="work-item">
+        <div class="work-icon">○</div>
+        <div>
+          <p class="work-title">Mediating what isn't said</p>
+          <p class="work-desc">A tension builds between Kavya and Zara — never a fight, but enough to reshape the energy of every meetup. Krish speaks to both, separately, gently. He takes nobody's side. He holds the center.</p>
+        </div>
+      </div>
+      <div class="work-item">
+        <div class="work-icon">○</div>
+        <div>
+          <p class="work-title">Managing his own exhaustion</p>
+          <p class="work-desc">He is also a student. He also has deadlines. There are weeks when he has nothing left to give — and still shows up, slightly dimmer, but present. This is the part that nobody sees. (I've seen my Mitrs do this)</p>
+        </div>
+      </div>
+      <div class="work-item">
+        <div class="work-icon">○</div>
+        <div>
+          <p class="work-title">Knowing when to step back</p>
+          <p class="work-desc">The best thing a Mitr can do ( sometimes ) is let the circle run itself. To watch from the edges as members start taking care of each other, without needing him to prompt it.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="scenario-box fade-up d2">
+      <p class="scenario-label">Choose your response · As a Mitr</p>
+      <p class="scenario-text">
+        It's 2 months in. Neel hasn't attended the last two group meetups. He's active in the chat, always makes an excuse.
+        He seems fine on the surface — but his eyes look tired. What do you do?
+      </p>
+      <div class="choice-list">
+        <button class="choice-btn" onclick="choose(this,'good')">Message him privately — not about the meetups. Just check in as a person.</button>
+        <button class="choice-btn" onclick="choose(this,'ok')">Mention in the group that everyone is missed, attendance matters.</button>
+        <button class="choice-btn" onclick="choose(this,'miss')">Give him space — he'll come back when he's ready.</button>
+      </div>
+      <div class="outcome" id="outcomeText"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PHASE 5: CRACKS -->
+<section class="section rose-section" id="cracks">
+  <div class="container">
+    <div class="phase-header fade-up">
+      <p class="phase-number">Phase 05 — Mid-Year Reality</p>
+      <h2>Cracks. And what<br>grows through them.</h2>
+      <p>Real trust is not the absence of conflict. It's what survives it.</p>
+    </div>
+
+    <div class="vulnerability-card fade-up d1">
+      <p class="vq">
+        "I don't know if I belong here. Everyone seems like they have it figured out.
+        I came here thinking I was smart and I feel average for the first time — and I don't know how to be okay with that."
+      </p>
+      <p class="vr">
+        — Riya (I also felt that). Said this in the circle at month four. The room went quiet. Then three others said: <em>me too.</em>
+        That silence was not awkward. It was the sound of walls coming down together.
+      </p>
+    </div>
+
+    <div class="share-grid fade-up d2">
+      <div class="share-card">
+        <p class="share-big" style="color:var(--clay)">Fear</p>
+        <p class="share-sub">of not being enough</p>
+      </div>
+      <div class="share-card">
+        <p class="share-big" style="color:var(--rose)">Home</p>
+        <p class="share-sub">what it means to miss it</p>
+      </div>
+      <div class="share-card">
+        <p class="share-big" style="color:var(--sage)">Pride</p>
+        <p class="share-sub">in who they're becoming</p>
+      </div>
+    </div>
+
+    <div class="fade-up d3" style="margin-top:2.5rem;padding:1.5rem;background:white;border-radius:12px;border:1px solid var(--border)">
+      <p style="font-size:.9rem;color:var(--muted);line-height:1.85;font-style:italic">
+        "The Mitr doesn't resolve these feelings. He makes room for them. And room, it turns out, is what people needed most."
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CIRCLE MAP -->
+<section class="circle-section" id="circle">
+  <div class="container-wide">
+    <div class="phase-header fade-up" style="text-align:center;max-width:600px;margin:0 auto 1rem">
+      <p class="phase-number">The Circle Map</p>
+      <h2>Watch the circle<br>come alive.</h2>
+      <p style="color:var(--muted);font-size:.93rem">Each line is a relationship. Each node is a person. This is what trust looks like, drawn.</p>
+    </div>
+    <div class="circle-controls fade-up d1">
+      <button class="cir-btn active" onclick="drawCircle(0,this)">Week 1 — Strangers</button>
+      <button class="cir-btn" onclick="drawCircle(1,this)">Month 2 — Familiar</button>
+      <button class="cir-btn" onclick="drawCircle(2,this)">Month 5 — Connected</button>
+      <button class="cir-btn" onclick="drawCircle(3,this)">End of Year — Ecosystem</button>
+    </div>
+    <canvas id="circleCanvas" width="620" height="620"></canvas>
+    <p id="circleCaption" style="text-align:center;font-size:.8rem;color:var(--muted);margin-top:1rem"></p>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline-section" id="timeline">
+  <div style="padding:5rem 2rem 1.5rem">
+    <div class="container">
+      <div class="phase-header fade-up">
+        <p class="phase-number">Key Turning Points</p>
+        <h2>The moments that<br>changed everything.</h2>
+      </div>
+    </div>
+  </div>
+  <div class="timeline-scroll" id="timelineScroll"></div>
+</section>
+
+<!-- HEATMAP -->
+<section class="heatmap-section" id="heatmap">
+  <div class="container">
+    <div class="phase-header fade-up">
+      <p class="phase-number">Emotional Heatmap</p>
+      <h2>How the group's<br>warmth grew.</h2>
+      <p>Each cell is one person, across five phases of the year. Hover to hear the feeling.</p>
+    </div>
+    <div class="hm-grid fade-up d1" id="heatmapGrid"></div>
+    <p style="font-size:.76rem;color:var(--muted);margin-top:1rem;text-align:center">Cooler tones = guarded · Warmer tones = open, belonging</p>
+  </div>
+</section>
+
+<!-- END OF YEAR -->
+<section class="end-section" id="end">
+  <div class="container">
+    <div class="phase-header fade-up" style="text-align:center">
+      <p class="phase-number">End of Year</p>
+      <h2>What remains<br>when the year ends.</h2>
+    </div>
+
+    <p class="big-quote fade-up d1">
+      "A circle of care does not mean everyone agrees, or that pain never enters.
+      It means that when it does — someone notices.
+      And that noticing is <em>enough to make belonging feel real.</em>"
+    </p>
+
+    <div class="fade-up d2">
+      <canvas id="finalCircle" width="420" height="420" style="max-width:100%;display:block;margin:0 auto"></canvas>
+    </div>
+
+    <div class="fade-up d3" style="max-width:520px;margin:3rem auto 0">
+      <p style="font-size:.88rem;color:var(--muted);line-height:1.95">
+        Krish won't remember every session he planned or every icebreaker that flopped.
+        He'll remember the night Rohan cried and didn't apologize for it.
+        The afternoon Priya finally laughed in a group setting.
+        The moment he realized he wasn't managing these students anymore —
+        he was simply <em style="color:var(--body)">one of them.</em>
+      </p>
+    </div>
+
+    <div class="final-note fade-up d4">
+      <p class="overline" style="margin-bottom:.8rem">A note on the role</p>
+      <p>
+        A Student Mitr is not a counselor. Not a manager. Not a friend in the easy sense.
+        They are the person who holds the shape of the circle while everyone else figures out their place inside it.
+        Their greatest success is becoming unnecessary — because the circle has <em>learned to hold itself.</em>
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+// ─── DATA ─────────────────────────────────────────────────────
+
+const students=[
+  {name:"Priya",from:"Jaipur",thought:"What if I'm the only one who doesn't get it here?"},
+  {name:"Rohan",from:"Mumbai",thought:"I keep acting confident. Nobody can know how scared I am."},
+  {name:"Tanvi",from:"Pune",thought:"Will anyone here actually become a real friend?"},
+  {name:"Mihir",from:"Ahmedabad",thought:"Everyone else seems to know each other already."},
+  {name:"Riya",from:"Delhi",thought:"What if I made the wrong choice coming here?"},
+  {name:"Kabir",from:"Surat",thought:"I'm going to listen first. Just observe."},
+  {name:"Neel",from:"Indore",thought:"I just want it to feel like home. Eventually."},
+  {name:"Zara",from:"Hyderabad",thought:"Hoping there's at least one person I can be weird with."},
+  {name:"Kavya",from:"Kolkata",thought:"Already comparing myself to everyone. I hate that I do this."},
+  {name:"Aarav",from:"Bengaluru",thought:"I've never been away from home this long."},
+  {name:"Siya",from:"Nagpur",thought:"Smiling a lot so nobody asks if I'm okay."},
+  {name:"Dev",from:"Chennai",thought:"I hope the Mitr isn't the overly-enthusiastic type."},
+];
+
+const positions=[
+  {top:'5%',left:'10%'},{top:'8%',left:'42%'},{top:'5%',left:'70%'},
+  {top:'28%',left:'58%'},{top:'38%',left:'5%'},{top:'48%',left:'28%'},
+  {top:'58%',left:'65%'},{top:'62%',left:'4%'},{top:'70%',left:'44%'},
+  {top:'20%',left:'80%'},{top:'44%',left:'82%'},{top:'75%',left:'76%'},
+];
+
+const flipData=[
+  {name:"Priya",says:'"Hi! I\'m Priya — from Jaipur."',thinks:"I rehearsed this four times. Please don't ask me to say something interesting."},
+  {name:"Rohan",says:'"Pretty excited about the program actually."',thinks:"I have cried twice this week. I do not know why."},
+  {name:"Tanvi",says:'"Yeah the campus is really nice!"',thinks:"I have no idea where anything is. I got lost twice yesterday."},
+  {name:"Neel",says:'"Still figuring things out, you know?"',thinks:"I haven't called my mom back. She'll hear it in my voice."},
+  {name:"Riya",says:'"I like to read and watch films."',thinks:"That was so generic. Why do I freeze like this?"},
+  {name:"Kabir",says:'"Had a look at the curriculum — seems solid."',thinks:"I'm going to be the quiet one in this group. I can already tell."},
+];
+
+const chatSets=[
+  [
+    {t:'time',txt:'Orientation Day — Group created'},
+    {t:'them',sender:'Krish (Mitr)',txt:'Welcome everyone 👋 I\'m Krish, your Student Mitr this year. Drop your name + where you\'re from if you\'re comfortable!'},
+    {t:'them',sender:'Priya',txt:'Hi! Priya from Jaipur 🙂'},
+    {t:'them',sender:'Mihir',txt:'Mihir. Local actually — Ahmedabad.'},
+    {t:'them',sender:'Rohan',txt:'Hey — Rohan from Mumbai'},
+    {t:'them',sender:'Krish (Mitr)',txt:'Love it. We\'ll do a first meetup this week — low pressure, just chai ☕'},
+    {t:'them',sender:'Tanvi',txt:'Sounds good 👍'},
+  ],
+  [
+    {t:'time',txt:'Month 2 — Mid-semester dread sets in'},
+    {t:'them',sender:'Tanvi',txt:'Okay who else is completely lost in Quant 😅'},
+    {t:'them',sender:'Riya',txt:'ME.'},
+    {t:'them',sender:'Kabir',txt:'honestly same'},
+    {t:'them',sender:'Mihir',txt:'study group this weekend? my room'},
+    {t:'them',sender:'Krish (Mitr)',txt:'I can join for an hour — went through this exact panic last year 😅'},
+    {t:'them',sender:'Priya',txt:'ok yes please this is what I needed'},
+  ],
+  [
+    {t:'time',txt:'Month 5 — The real talk begins'},
+    {t:'them',sender:'Riya',txt:'can I just say I\'ve been feeling super behind lately'},
+    {t:'them',sender:'Rohan',txt:'you too? I thought it was just me'},
+    {t:'them',sender:'Zara',txt:'Riya you\'re literally one of the sharpest in our group, what'},
+    {t:'them',sender:'Riya',txt:'that\'s kind but I cried over a case study yesterday so'},
+    {t:'them',sender:'Krish (Mitr)',txt:'Glad you said this. Let\'s all talk this week. You\'re doing better than you think.'},
+    {t:'them',sender:'Neel',txt:'❤️'},
+    {t:'them',sender:'Kavya',txt:'❤️'},
+  ],
+  [
+    {t:'time',txt:'End of Year — The last meetup'},
+    {t:'them',sender:'Tanvi',txt:'Can\'t believe the year is almost over 😭'},
+    {t:'them',sender:'Priya',txt:'honestly this group saved me more times than I can count. I didn\'t expect that.'},
+    {t:'them',sender:'Rohan',txt:'Krish you set the tone for all of this. genuinely.'},
+    {t:'them',sender:'Krish (Mitr)',txt:'Nah. You all did. I just showed up.'},
+    {t:'them',sender:'Mihir',txt:'same time next year? 👀'},
+    {t:'them',sender:'Zara',txt:'yes even if we\'re not in the same batch 😭'},
+  ],
+];
+
+const outcomes={
+  good:"Neel replies the next day. He says he's been dealing with something at home and didn't know how to bring it to the group. Your message gave him the opening he needed. Three weeks later, he comes back to the meetup — quieter, but present.",
+  ok:"The group chat reacts warmly. But Neel goes quiet for another week. The public call-in, however kind, didn't reach the private thing. He needed a door, not a window.",
+  miss:"Neel eventually returns. But by then, the group's rhythm had shifted forward a little. He slips back in. But there's a small gap — the kind that forms when nobody comes to find you."
+};
+
+const timelineItems=[
+  {emoji:'👋',date:'July',title:'The first message',desc:'Krish sends a welcome. It takes 20 minutes before anyone responds. That first reply changes everything.'},
+  {emoji:'☕',date:'August',title:'The chai circle',desc:'No agenda. Just people. Mihir makes a joke that actually lands. The group exhales, quietly, for the first time.'},
+  {emoji:'📝',date:'September',title:'Shared notes, shared panic',desc:'Quant is hard for everyone. The study group forms not from enthusiasm, but from the need to survive it together.'},
+  {emoji:'🌙',date:'October',title:'The midnight message',desc:'Tanvi texts at 11pm. "Is this normal?" Three people respond immediately. They don\'t know it yet — but they\'ve become her people.'},
+  {emoji:'💬',date:'November',title:'Riya speaks',desc:'She says she doesn\'t know if she belongs. Three others say "me too." The silence that follows is full, not empty.'},
+  {emoji:'⚡',date:'December',title:'The friction',desc:'Kavya and Zara have a real moment of tension. Krish holds space for both — separately, gently. He never picks a side.'},
+  {emoji:'🌱',date:'February',title:'First glimpse of growth',desc:'Priya helps a new student she met in the library. Unprompted. Without thinking. She\'s become someone who helps now.'},
+  {emoji:'🎓',date:'April',title:'Full circle',desc:'The last meetup. Someone cries. Someone laughs. Krish realizes he doesn\'t need to lead it anymore — they are their own ecosystem.'},
+];
+
+const heatmapData={
+  names:['Priya','Rohan','Tanvi','Mihir','Riya','Kabir','Neel','Zara'],
+  phases:['Wk 1','Mo 2','Mo 4','Mo 6','Mo 9'],
+  values:[[1,2,3,4,5],[1,1,2,4,5],[2,3,3,4,5],[2,3,4,5,5],[1,2,3,4,5],[1,1,2,3,4],[1,2,2,4,5],[2,3,4,5,5]],
+  feelings:[
+    ['Guarded','Cautious','Comfortable','Open','Belonging'],
+    ['Anxious','Struggling','Trying','Trusting','At home'],
+    ['Polite','Warming','Reaching out','Connected','Caring for others'],
+    ['Quiet','Observing','Engaging','Invested','Showing up fully'],
+    ['Uncertain','Comparing','Reflecting','Honest','Grounded'],
+    ['Distant','Still distant','Softening','Present','Seen'],
+    ['Homesick','Lonely','Finding footing','Part of it','Home, here'],
+    ['Wary but curious','Warming up','Finding her people','Whole','Alive in the group'],
+  ],
+};
+
+const circlePhases=[
+  {connections:3,caption:'Four people. Polite introductions. Three tentative connections, each paper-thin.'},
+  {connections:12,caption:'Casual bonds through shared stress. A study group coalesces. Something is starting.'},
+  {connections:30,caption:'Real bonds. Real vulnerability. The circle holds its shape on its own now.'},
+  {connections:66,caption:'A web of meaning. Everyone in relationship with everyone else. This is the ecosystem.'},
+];
+
+const nodeNames=['Krish\n(Mitr)','Priya','Rohan','Tanvi','Mihir','Riya','Kabir','Neel','Zara','Kavya','Aarav','Siya','Dev'];
+const nodeColors=['#C4714A','#7B9E87','#C47585','#C4A455','#7B9E87','#C47585','#9A8A78','#C4A455','#C47585','#7B9E87','#9A8A78','#C4714A','#7B9E87','#2C1F14'];
+
+// ─── FLOAT NAMES ──────────────────────────────────────────────
+function initFloatNames(){
+  const c=document.getElementById('floatNames');
+  students.forEach((s,i)=>{
+    const el=document.createElement('div');
+    el.className='fname';
+    if(i<positions.length){el.style.top=positions[i].top;el.style.left=positions[i].left}
+    el.innerHTML=`${s.name} <span style="font-size:.68rem;color:var(--muted)">· ${s.from}</span><span class="ftip">${s.thought}</span>`;
+    c.appendChild(el);
+  });
+}
+
+// ─── FLIP CARDS ───────────────────────────────────────────────
+function initFlipCards(){
+  const c=document.getElementById('flipCards');
+  flipData.forEach(d=>{
+    c.innerHTML+=`
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <p class="fcard-name">${d.name}</p>
+          <p class="says">${d.says}</p>
+          <p class="fcard-hint">What they said ↗ click to see inside</p>
+        </div>
+        <div class="flip-card-back">
+          <p class="fcard-name">${d.name}</p>
+          <p class="thinks">"${d.thinks}"</p>
+          <p class="fcard-hint">What they actually thought</p>
+        </div>
+      </div>
+    </div>`;
+  });
+}
+
+// ─── CHAT ──────────────────────────────────────────────────────
+function renderChat(idx){
+  const body=document.getElementById('chatBody');
+  body.innerHTML='';
+  chatSets[idx].forEach((m,i)=>{
+    setTimeout(()=>{
+      if(m.t==='time'){
+        body.innerHTML+=`<div class="chat-time">${m.txt}</div>`;
+      }else{
+        body.innerHTML+=`<div><p class="msg-sender">${m.sender}</p><div class="msg msg-${m.t}">${m.txt}</div></div>`;
+      }
+      body.scrollTop=body.scrollHeight;
+    },i*140);
+  });
+}
+
+function switchChat(idx,el){
+  document.querySelectorAll('.ctab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  renderChat(idx);
+}
+
+// ─── CHOICE SCENARIO ──────────────────────────────────────────
+function choose(btn,type){
+  document.querySelectorAll('.choice-btn').forEach(b=>b.classList.remove('sel-good','sel-ok','sel-miss'));
+  btn.classList.add('sel-'+type);
+  const out=document.getElementById('outcomeText');
+  out.textContent=outcomes[type];
+  out.classList.add('show');
+}
+
+// ─── TRUST METER ──────────────────────────────────────────────
+const trustStates=[
+  {w:'12%',l:'Polite strangers'},
+  {w:'32%',l:'Starting to know each other'},
+  {w:'55%',l:'Building real trust'},
+  {w:'74%',l:'Genuine connection forming'},
+  {w:'91%',l:'Deep belonging'},
+];
+let trustPhase=0,trustDone=false;
+
+function animateTrust(){
+  if(trustDone)return;trustDone=true;
+  function step(){
+    if(trustPhase>=trustStates.length)return;
+    const s=trustStates[trustPhase];
+    document.getElementById('trustFill').style.width=s.w;
+    document.getElementById('trustLabel').textContent=s.l;
+    trustPhase++;
+    if(trustPhase<trustStates.length)setTimeout(step,1100);
+  }
+  setTimeout(step,400);
+}
+
+// ─── CIRCLE MAP ───────────────────────────────────────────────
+function getPositions(count,cx,cy,r){
+  return Array.from({length:count},(_,i)=>{
+    const a=(i/count)*Math.PI*2-Math.PI/2;
+    return{x:cx+r*Math.cos(a),y:cy+r*Math.sin(a)};
+  });
+}
+
+let circleAnim=null;
+
+function drawCircle(phaseIdx,btnEl){
+  document.querySelectorAll('.cir-btn').forEach(b=>b.classList.remove('active'));
+  if(btnEl)btnEl.classList.add('active');
+
+  const phase=circlePhases[phaseIdx];
+  document.getElementById('circleCaption').textContent=phase.caption;
+
+  const canvas=document.getElementById('circleCanvas');
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width,H=canvas.height,cx=W/2,cy=H/2,r=W*0.37;
+  const nodeCount=[4,7,10,14][phaseIdx];
+  const connTarget=phase.connections;
+  const positions=getPositions(nodeCount,cx,cy,r);
+
+  const allPairs=[];
+  for(let i=0;i<nodeCount;i++)for(let j=i+1;j<nodeCount;j++)allPairs.push([i,j]);
+  for(let i=allPairs.length-1;i>0;i--){
+    const j=Math.abs(Math.floor(Math.sin(i*9301+49297)*233)%(i+1));
+    [allPairs[i],allPairs[j]]=[allPairs[j],allPairs[i]];
+  }
+  const conns=allPairs.slice(0,Math.min(connTarget,allPairs.length));
+
+  if(circleAnim)cancelAnimationFrame(circleAnim);
+  let start=null;
+
+  function render(a){
+    ctx.clearRect(0,0,W,H);
+    // connections
+    conns.forEach(([i,j])=>{
+      const p1=positions[i],p2=positions[j];
+      ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);
+      const op=[.04,.06,.1,.14][phaseIdx];
+      ctx.strokeStyle=`rgba(196,113,74,${op*a})`;
+      ctx.lineWidth=.8;ctx.stroke();
+    });
+    // nodes
+    positions.forEach((p,i)=>{
+      const isM=i===0,size=isM?26:17;
+      ctx.beginPath();ctx.arc(p.x,p.y,size,0,Math.PI*2);
+      ctx.fillStyle=nodeColors[i%nodeColors.length];
+      ctx.globalAlpha=a;ctx.fill();
+      ctx.globalAlpha=1;
+      // inner
+      ctx.beginPath();ctx.arc(p.x,p.y,size-5,0,Math.PI*2);
+      ctx.fillStyle=`rgba(255,255,255,${.22*a})`;ctx.fill();
+      // label
+      const lines=nodeNames[i].split('\n');
+      ctx.fillStyle=`rgba(44,31,20,${a*.85})`;
+      ctx.font=`${isM?'500':'400'} ${isM?10:9}px -apple-system,sans-serif`;
+      ctx.textAlign='center';ctx.textBaseline='middle';
+      const ly=p.y>cy?p.y+size+14:p.y-size-14;
+      lines.forEach((ln,li)=>ctx.fillText(ln,p.x,ly+(li-(lines.length-1)/2)*13));
+    });
+  }
+
+  function anim(ts){
+    if(!start)start=ts;
+    const prog=Math.min((ts-start)/600,1);
+    const eased=1-Math.pow(1-prog,3);
+    render(eased);
+    if(prog<1)circleAnim=requestAnimationFrame(anim);
+  }
+  circleAnim=requestAnimationFrame(anim);
+}
+
+function drawFinalCircle(){
+  const canvas=document.getElementById('finalCircle');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width,H=canvas.height,cx=W/2,cy=H/2,r=W*0.4;
+  const count=14,positions=getPositions(count,cx,cy,r);
+  ctx.clearRect(0,0,W,H);
+  for(let i=0;i<count;i++){
+    for(let j=i+1;j<count;j++){
+      ctx.beginPath();ctx.moveTo(positions[i].x,positions[i].y);ctx.lineTo(positions[j].x,positions[j].y);
+      ctx.strokeStyle='rgba(196,113,74,0.065)';ctx.lineWidth=.7;ctx.stroke();
+    }
+  }
+  positions.forEach((p,i)=>{
+    const isM=i===0,size=isM?22:14;
+    ctx.beginPath();ctx.arc(p.x,p.y,size,0,Math.PI*2);
+    ctx.fillStyle=nodeColors[i%nodeColors.length];ctx.globalAlpha=.88;ctx.fill();
+    ctx.globalAlpha=1;
+    const name=nodeNames[i].split('\n')[0];
+    ctx.fillStyle='rgba(44,31,20,.75)';ctx.font='500 8px -apple-system,sans-serif';
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    const ly=p.y>cy?p.y+size+11:p.y-size-11;
+    ctx.fillText(name,p.x,ly);
+  });
+}
+
+// ─── TIMELINE ─────────────────────────────────────────────────
+function initTimeline(){
+  const c=document.getElementById('timelineScroll');
+  timelineItems.forEach(item=>{
+    c.innerHTML+=`
+    <div class="tl-item">
+      <div class="tl-dot">${item.emoji}</div>
+      <p class="tl-date">${item.date}</p>
+      <p class="tl-title">${item.title}</p>
+      <p class="tl-desc">${item.desc}</p>
+    </div>`;
+  });
+}
+
+// ─── HEATMAP ──────────────────────────────────────────────────
+function initHeatmap(){
+  const g=document.getElementById('heatmapGrid');
+  const{names,phases,values,feelings}=heatmapData;
+  g.innerHTML+=`<div class="hm-h"></div>`;
+  phases.forEach(p=>g.innerHTML+=`<div class="hm-h">${p}</div>`);
+  names.forEach((name,ni)=>{
+    g.innerHTML+=`<div class="hm-n">${name}</div>`;
+    phases.forEach((_,pi)=>{
+      const v=values[ni][pi],f=feelings[ni][pi];
+      g.innerHTML+=`<div class="hm-cell hm-${v}" title="${f}">${f.length>12?'·':f}</div>`;
+    });
+  });
+}
+
+// ─── SCROLL ANIMATIONS ────────────────────────────────────────
+function initObservers(){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('vis');
+        if(e.target.id==='trustMeter')animateTrust();
+      }
+    });
+  },{threshold:.15});
+  document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+
+  // Work items stagger
+  const workObs=new IntersectionObserver(entries=>{
+    if(entries[0].isIntersecting){
+      document.querySelectorAll('.work-item').forEach((item,i)=>{
+        setTimeout(()=>item.classList.add('vis'),i*200);
+      });
+    }
+  },{threshold:.2});
+  const wl=document.getElementById('workList');
+  if(wl)workObs.observe(wl);
+
+  // Circle canvas
+  const circObs=new IntersectionObserver(entries=>{
+    if(entries[0].isIntersecting)drawCircle(0,document.querySelector('.cir-btn'));
+  },{threshold:.3});
+  const cs=document.getElementById('circle');
+  if(cs)circObs.observe(cs);
+
+  // Final circle
+  const endObs=new IntersectionObserver(entries=>{
+    if(entries[0].isIntersecting)drawFinalCircle();
+  },{threshold:.3});
+  const es=document.getElementById('end');
+  if(es)endObs.observe(es);
+}
+
+// ─── PROGRESS BAR ─────────────────────────────────────────────
+function initProgress(){
+  window.addEventListener('scroll',()=>{
+    const pct=window.scrollY/(document.body.scrollHeight-window.innerHeight)*100;
+    document.getElementById('progress').style.width=pct+'%';
+  },{passive:true});
+}
+
+// ─── INIT ─────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded',()=>{
+  initFloatNames();
+  initFlipCards();
+  renderChat(0);
+  initTimeline();
+  initHeatmap();
+  initObservers();
+  initProgress();
+  drawCircle(0,document.querySelector('.cir-btn'));
+  setTimeout(drawFinalCircle,600);
+});
+</script>
+</body>
+</html>
